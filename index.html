@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>Ruang Catur</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ruang Catur">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span><strong>RUANG CATUR</strong><small>MAIN DENGAN TENANG</small></span>
+      </a>
+      <span class="offline-pill"><i></i> SIAP DIMAINKAN</span>
+    </header>
+
+    <section class="layout" aria-label="Permainan catur">
+      <div class="board-column">
+        <div class="player-card opponent-card">
+          <div class="avatar dark-avatar" aria-hidden="true">♚</div>
+          <div class="player-info"><strong>Hitam</strong><span id="black-caption">Menunggu giliran</span></div>
+          <div id="black-clock" class="clock">—</div>
+        </div>
+
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Papan catur"></div>
+        </div>
+
+        <div class="player-card own-card">
+          <div class="avatar light-avatar" aria-hidden="true">♔</div>
+          <div class="player-info"><strong>Putih <span class="you-tag">ANDA</span></strong><span id="white-caption">Giliran Anda</span></div>
+          <div id="white-clock" class="clock active-clock">—</div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-heading"><div><span class="eyebrow">MEJA PERMAINAN</span><h1>Partai baru</h1></div><span class="live-dot" aria-label="Aktif"></span></div>
+        <p class="panel-intro">Nikmati permainan klasik. Putih melangkah lebih dulu.</p>
+
+        <div id="turn-banner" class="turn-banner"><span class="turn-piece">♔</span><div><small>GILIRAN SEKARANG</small><strong id="turn-text">Putih melangkah</strong></div></div>
+        <div id="status-message" class="status-message" aria-live="polite">Pilih bidak untuk melihat langkah yang tersedia.</div>
+
+        <div class="section-title"><h2>Riwayat langkah</h2><span id="move-count" class="move-count">0 langkah</span></div>
+        <div id="move-list" class="move-list" aria-live="polite"><div class="empty-history"><span>♙</span><p>Langkah akan muncul di sini.</p></div></div>
+
+        <div class="controls">
+          <button id="new-game" class="primary-button" type="button"><span>＋</span> Partai baru</button>
+          <div class="secondary-controls">
+            <button id="undo" class="secondary-button" type="button" disabled><span>↶</span> Urungkan</button>
+            <button id="flip" class="secondary-button" type="button"><span>⇅</span> Balik papan</button>
+          </div>
+        </div>
+        <p class="panel-footnote"><span>♟</span> Catur klasik · Dua pemain lokal</p>
+      </aside>
+    </section>
+    <footer>Fokus pada langkah berikutnya.</footer>
+  </main>
+
+  <div id="promotion-dialog" class="promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotion-title" hidden>
+    <div class="promotion-card"><span class="eyebrow">LANGKAH ISTIMEWA</span><h2 id="promotion-title">Pilih promosi</h2><p>Bidak mencapai sisi seberang. Ubah menjadi:</p><div id="promotion-options" class="promotion-options"></div></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
